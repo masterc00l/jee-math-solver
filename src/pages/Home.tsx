@@ -4,14 +4,16 @@ import { SolutionViewer } from '../components/SolutionViewer';
 import { generateSolution } from '../lib/llm';
 
 const MODELS = [
-  { id: 'google/gemma-4-31b-it', name: 'Gemma 4 31B' },
+    { id: 'qwen/qwen3.6-plus:free', name: 'Qwen 3.6 Plus (Free)' },
+
+  { id: 'qwen/qwen3.6-plus:free', name: 'Gemma 4 31B' },
   { id: 'anthropic/claude-3-haiku', name: 'Claude Haiku' },
   { id: 'meta-llama/llama-3.3-70b-instruct', name: 'Llama 3.3 70B' },
 ];
 
 export const Home: React.FC = () => {
   const [apiKey, setApiKey] = useState(() => localStorage.getItem('openrouter_key') || '');
-  const [model, setModel] = useState('google/gemma-4-31b-it');
+  const [model, setModel] = useState('qwen/qwen3.6-plus:free');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [solution, setSolution] = useState<any>(null);
